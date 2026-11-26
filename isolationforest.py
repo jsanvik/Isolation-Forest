@@ -119,8 +119,8 @@ if __name__ == "__main__":
     directory = Path(os.getcwd())
     results = pd.read_csv(directory / "Data" / f"results.csv", index_col=["Dataset", "Random Seed", "ntrees", "hlim"])
     
-    ntries = 5
-    single_experiment = False
+    ntries = 1
+    single_experiment = True
 
     if single_experiment:
         iterations = {
@@ -205,8 +205,8 @@ if __name__ == "__main__":
                             print(idx, row["Anomaly Score"])
 
                         print(data)
-                        print("Predicted anomalies:", data[data["Anomaly_pred"] == 1].index.to_list())
-                        print("Actual anomalies:   ", data[data["Anomaly_actual"] == 1].index.to_list())
+                        print("Predicted anomalies:", data[data["Anomaly_pred"] == 1]["rownames"].to_list())
+                        print("Actual anomalies:   ", data[data["Anomaly_actual"] == 1]["rownames"].to_list())
                         print("AUC:                ", auc(data) )
 
                         # graph for cluster visual 
